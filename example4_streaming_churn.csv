@@ -1,0 +1,16 @@
+customer_id,customer_name,plan_type,contract_type,monthly_charges,churn_flag,cancellation_reason,csat_score,gender
+STREAM-01,Keshav Kumar,Standard,Annual,13.99,0,,90,Male
+STREAM-02,Raghav Sharma,Premium,Annual,19.99,1,Switched to competitor,10,Male
+STREAM-03,Lalita Devi,Basic,Monthly,6.99,0,,85,Female
+STREAM-04,Mohan Verma,Premium,Annual,19.99,0,,95,Male
+STREAM-05,Mira Singh,Standard,Monthly,13.99,1,Too expensive,20,Female
+STREAM-06,Durga Patel,Standard,Annual,13.99,0,,90,Female
+STREAM-07,Mina Sen,Basic,Monthly,6.99,1,Not enough content,30,Female
+STREAM-08,Madan Mohan,Premium,Annual,19.99,0,,92,Male
+STREAM-09,Maya Ali,Standard,Monthly,13.99,0,,88,Female
+STREAM-10,Arjun Nair,Basic,Annual,6.99,0,,86,Male
+STREAM-11,Shiva Prasad,Premium,Annual,19.99,0,,94,Male
+STREAM-12,Ranga Devi,Standard,Monthly,13.99,1,Poor streaming quality,25,Female
+STREAM-13,Chitra Rao,Standard,Annual,13.99,0,,91,Female
+STREAM-14,Raju Kumar,Basic,Monthly,6.99,1,Switched to competitor,30,Female
+STREAM-15,Raghvendra Singh,Basic,Monthly,6.99,1,Forgot to cancel trial,90,Male

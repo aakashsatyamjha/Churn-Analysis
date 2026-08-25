@@ -1,0 +1,16 @@
+company_id,company_name,plan_tier,billing_frequency,monthly_charges,churn_status,cancellation_reason,csat_score,account_manager_assigned
+SAAS-101,Acme Corp,Enterprise,Annual,499.00,Active,,95,Yes
+SAAS-102,Stark Industries,Pro,Monthly,149.00,Churned,Switched to competitor,35,No
+SAAS-103,Wayne Enterprises,Enterprise,Annual,499.00,Active,,98,Yes
+SAAS-104,Cyberdyne Systems,Starter,Monthly,49.00,Churned,Missing features,40,No
+SAAS-105,Umbrella Corp,Pro,Annual,149.00,Active,,90,Yes
+SAAS-106,Initech,Starter,Monthly,49.00,Churned,High price,20,No
+SAAS-107,Massive Dynamic,Enterprise,Annual,499.00,Active,,92,Yes
+SAAS-108,Hooli,Pro,Monthly,149.00,Churned,Poor support,15,No
+SAAS-109,Pied Piper,Starter,Monthly,49.00,Active,,85,No
+SAAS-110,Globex Corp,Pro,Annual,149.00,Active,,89,Yes
+SAAS-111,Oscorp Technologies,Enterprise,Annual,499.00,Active,,96,Yes
+SAAS-112,Soylent Corp,Starter,Monthly,49.00,Churned,High price,25,No
+SAAS-113,Aperture Science,Pro,Monthly,149.00,Churned,Missing features,30,No
+SAAS-114,Vehement Capital,Enterprise,Annual,499.00,Active,,94,Yes
+SAAS-115,Wonka Industries,Pro,Annual,149.00,Active,,91,Yes

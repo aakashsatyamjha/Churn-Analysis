@@ -1,0 +1,16 @@
+user_id,customer_name,subscription_tier,monthly_cost,cancellation_date,cancellation_reason,satisfaction_rating,delivery_delays,state
+ECOMM-01,Liam Johnson,VIP Deluxe,49.99,,,5,0,California
+ECOMM-02,Emma Watson,Standard Box,29.99,2024-02-14,Shipping too slow,2,3,Texas
+ECOMM-03,Noah Smith,Basic Starter,14.99,2024-01-20,Too expensive,1,1,New York
+ECOMM-04,Olivia Brown,VIP Deluxe,49.99,,,4,0,Florida
+ECOMM-05,William Jones,Standard Box,29.99,2024-03-10,Damaged items,2,4,Illinois
+ECOMM-06,Ava Garcia,Basic Starter,14.99,,,4,0,Washington
+ECOMM-07,James Miller,VIP Deluxe,49.99,2024-01-05,Found cheaper alternative,3,0,Ohio
+ECOMM-08,Isabella Davis,Standard Box,29.99,,,5,0,Georgia
+ECOMM-09,Benjamin Rodriguez,Basic Starter,14.99,2024-02-28,Not using enough,2,0,North Carolina
+ECOMM-10,Sophia Martinez,VIP Deluxe,49.99,,,5,0,California
+ECOMM-11,Lucas Anderson,Standard Box,29.99,2024-03-15,Shipping too slow,1,5,Michigan
+ECOMM-12,Mia Taylor,VIP Deluxe,49.99,,,5,0,Texas
+ECOMM-13,Henry Thomas,Basic Starter,14.99,2024-02-01,Too expensive,2,1,Arizona
+ECOMM-14,Charlotte White,Standard Box,29.99,,,4,0,Virginia
+ECOMM-15,Alexander Harris,VIP Deluxe,49.99,,,5,0,Colorado

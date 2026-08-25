@@ -1,0 +1,16 @@
+customer_id,customer_name,contract_type,internet_service,monthly_charges,churn_flag,cancellation_reason,support_tickets,state
+TEL-001,Aarav Sharma,Monthly,Fiber Optic,85.50,1,Network outages,4,California
+TEL-002,Beatriz Silva,Annual,Fiber Optic,75.00,0,,0,Texas
+TEL-003,Chen Wei,Monthly,DSL,55.00,1,Price increase,3,New York
+TEL-004,Diana Prince,Two-Year,Fiber Optic,90.00,0,,1,Florida
+TEL-005,Ethan Hunt,Monthly,Fiber Optic,80.00,1,Slow speed,5,California
+TEL-006,Fatima Zahra,Annual,DSL,45.00,0,,0,Illinois
+TEL-007,George Clark,Two-Year,Fiber Optic,95.00,0,,0,Washington
+TEL-008,Hanna Lind,Monthly,DSL,50.00,1,Relocated,2,Oregon
+TEL-009,Ian Malcolm,Two-Year,Fiber Optic,105.00,0,,0,Texas
+TEL-010,Julia Roberts,Monthly,Fiber Optic,88.00,1,Network outages,3,New York
+TEL-011,Karan Patel,Annual,Fiber Optic,79.99,0,,0,California
+TEL-012,Laura Croft,Monthly,DSL,49.99,1,Price increase,4,Nevada
+TEL-013,Marcus Aurelius,Two-Year,Fiber Optic,99.99,0,,0,Virginia
+TEL-014,Nina Dobrev,Monthly,Fiber Optic,82.50,1,Slow speed,3,Colorado
+TEL-015,Omar Sy,Annual,DSL,52.00,0,,0,Georgia

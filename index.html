@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHURN ANALYSER</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js & PapaParse via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">📈</div>
+        <div>
+          <h1>CHURN ANALYSER</h1>
+          <p class="subtitle">Upload any customer CSV to instantly generate retention & churn insights</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="sampleDataBtn" class="btn btn-secondary">⚡ Load Default Dataset</button>
+        <button id="exportReportBtn" class="btn btn-primary" style="display:none;">📥 Export Report</button>
+      </div>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-zone-content">
+          <div class="upload-icon">📁</div>
+          <h3>Drag & Drop your Churn CSV file here</h3>
+          <p>or click to browse from your computer</p>
+          <input type="file" id="csvFileInput" accept=".csv" class="file-input" />
+          <span class="file-spec-tag">Supports CSVs with customer data, plan types, charges & cancellation dates</span>
+        </div>
+      </div>
+      <div id="fileInfoBar" class="file-info-bar" style="display: none;">
+        <span class="file-name" id="fileNameText">filename.csv</span>
+        <span class="file-meta" id="fileMetaText">0 rows loaded</span>
+        <button id="removeFileBtn" class="btn-text">Change File</button>
+      </div>
+    </section>
+
+    <!-- Dashboard Content (hidden initially until CSV loaded) -->
+    <main id="dashboardContent" class="dashboard-content" style="display: none;">
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Total Customers</span>
+            <span class="kpi-icon">👥</span>
+          </div>
+          <div id="totalCustomersMetric" class="kpi-value">0</div>
+          <div class="kpi-subtext" id="activeVsChurnedText">0 active | 0 churned</div>
+        </div>
+
+        <div class="kpi-card glass-card danger-border">
+          <div class="kpi-header">
+            <span class="kpi-title">Churn Rate</span>
+            <span class="kpi-icon">🚨</span>
+          </div>
+          <div id="churnRateMetric" class="kpi-value text-danger">0%</div>
+          <div class="kpi-subtext" id="churnRateSubtext">Retention Rate: 0%</div>
+        </div>
+
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Revenue Per User (ARPU)</span>
+            <span class="kpi-icon">💵</span>
+          </div>
+          <div id="arpuMetric" class="kpi-value">$0.00</div>
+          <div class="kpi-subtext">Average monthly charge per user</div>
+        </div>
+
+        <div class="kpi-card glass-card warning-border">
+          <div class="kpi-header">
+            <span class="kpi-title">Monthly Revenue Lost</span>
+            <span class="kpi-icon">💸</span>
+          </div>
+          <div id="revenueLostMetric" class="kpi-value text-warning">$0.00</div>
+          <div class="kpi-subtext">Monthly loss from churned users</div>
+        </div>
+      </section>
+
+      <!-- Charts Section Grid -->
+      <section class="charts-grid">
+        <div class="chart-card glass-card">
+          <h3>Churn Rate by Plan Type</h3>
+          <div class="chart-container">
+            <canvas id="planChurnChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card glass-card">
+          <h3>Churn Rate by Contract Type</h3>
+          <div class="chart-container">
+            <canvas id="contractChurnChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card glass-card">
+          <h3>Top Cancellation Reasons</h3>
+          <div class="chart-container">
+            <canvas id="reasonsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card glass-card">
+          <h3>CSAT Score vs Escalations Impact</h3>
+          <div class="chart-container">
+            <canvas id="csatChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Recommendations Banner -->
+      <section class="insights-banner glass-card">
+        <div class="insights-header">
+          <h2>⚡ Automated Strategic Insights & Action Plan</h2>
+        </div>
+        <div id="insightsList" class="insights-list">
+          <!-- Dynamic Insights inserted here -->
+        </div>
+      </section>
+
+      <!-- Detailed Customer Data Table -->
+      <section class="table-section glass-card">
+        <div class="table-header-bar">
+          <h2>Customer Record Breakdown</h2>
+          <div class="table-controls">
+            <input type="text" id="tableSearchInput" placeholder="🔍 Search customer name, plan, status..." class="search-input" />
+            <select id="statusFilterSelect" class="filter-select">
+              <option value="all">All Customers</option>
+              <option value="churned">Churned Only</option>
+              <option value="active">Active Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="customerDataTable">
+            <thead>
+              <tr id="tableHeaderRow">
+                <!-- Dynamic headers -->
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
